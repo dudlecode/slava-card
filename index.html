@@ -16,11 +16,42 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E💌%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Marck+Script&display=swap" rel="stylesheet">
+  <!-- Шрифт грузится в фоне: если Google отвечает медленно, страница всё равно сразу видна.
+       Надписи на конверте ждут рукописный шрифт (не дольше 3 с), чтобы не мелькнул обычный. -->
+  <script>
+    (function () {
+      var html = document.documentElement;
+      html.classList.add('wf');
+      var reveal = function () { html.classList.remove('wf'); };
+      setTimeout(reveal, 3000);
+      window.fontOk = false;
+      window.fontGaveUp = false;
+      window.fontLoaded = new Promise(function (done) {
+        function poll() {
+          if (window.fontGaveUp) return;
+          var fs = document.fonts;
+          if (!fs || !fs.forEach || !fs.load) { reveal(); return done(); }
+          var has = false, loaded = false;
+          fs.forEach(function (f) {
+            if (f.family.indexOf('Marck Script') >= 0) {
+              has = true;
+              if (f.status === 'loaded') loaded = true;
+            }
+          });
+          if (loaded) { window.fontOk = true; reveal(); return done(); }
+          if (has) fs.load('40px "Marck Script"', 'Славе').then(function () { setTimeout(poll, 30); }, function () { setTimeout(poll, 250); });
+          else setTimeout(poll, 100);
+        }
+        poll();
+      });
+    })();
+  </script>
+  <link id="fontLink" href="https://fonts.googleapis.com/css2?family=Marck+Script&display=swap" rel="stylesheet" media="print" onload="if (!window.fontGaveUp) this.media = 'all'">
 
-  <!-- Если на странице что-то сломается, внизу появится текст ошибки (чтобы прислать скрин) -->
+  <!-- Если открыть ссылку с ?debug и что-то сломается, внизу появится текст ошибки (чтобы прислать скрин) -->
   <script>
     window.addEventListener('error', function (e) {
+      if (!/[?&]debug/.test(location.search)) return;
       if (!e.message || e.message === 'Script error.') return;
       var show = function () {
         var el = document.getElementById('page-error') || document.createElement('div');
@@ -85,6 +116,7 @@
 
     /* ---------- Конверт ---------- */
     .env-wrap { display: flex; flex-direction: column; align-items: center; gap: 30px; }
+    .env-wrap[hidden] { display: none; }
     .envelope {
       position: relative;
       width: min(84vw, 360px);
@@ -118,7 +150,10 @@
       font: 400 clamp(28px, 8.6vw, 38px) / 1 var(--hand);
       color: #3b2a1e;
       transform: rotate(-5deg);
+      transition: opacity 0.35s ease;
     }
+    html.wf .env-to { opacity: 0; }
+    html.wf .hint { animation-play-state: paused; }
     .env-to svg { width: 0.55em; vertical-align: 0.05em; margin-left: 0.1em; }
     .seal {
       position: absolute;
@@ -259,10 +294,14 @@
       font: 400 22px / 1 var(--hand);
       color: rgba(253, 252, 248, 0.8);
       cursor: pointer;
+      white-space: nowrap;
       transform: translateX(-50%);
     }
     .again svg { width: 18px; height: 18px; }
     .again[hidden] { display: none; }
+    @media (orientation: landscape) and (max-height: 560px) {
+      .again { top: 50%; left: calc(100% + 12px); transform: translateY(-50%); }
+    }
 
     .taps { position: absolute; inset: 0; pointer-events: none; overflow: visible; }
     .pop { position: absolute; width: 26px; height: 26px; margin: -13px 0 0 -13px; }
@@ -581,8 +620,9 @@
         stop(0);
         if (ctx.state !== 'running') {
           try {
-            await ctx.resume();
+            await Promise.race([ctx.resume(), wait(1500)]);
           } catch (e) {}
+          if (ctx.state !== 'running') return false;
         }
         playing = true;
         const now = ctx.currentTime + 0.08;
@@ -618,7 +658,10 @@
         unlock,
         start,
         stop,
-        time: () => ctx.currentTime - t0,
+        time: () => {
+          const lat = ctx.outputLatency;
+          return ctx.currentTime - t0 - (lat > 0 && lat < 0.5 ? lat : 0);
+        },
         debug: () => ({ state: ctx ? ctx.state : 'none', loaded: !!buf, playing, time: ctx ? +(ctx.currentTime - t0).toFixed(2) : 0 }),
       };
     })();
@@ -638,8 +681,16 @@
     // Картинки расшифровываем и шрифт грузим заранее, пока конверт закрыт — чтобы кадры не подтормаживали при появлении
     const decodeAll = () =>
       Promise.all([...print.querySelectorAll('img')].map((im) => (im.decode ? im.decode().catch(() => {}) : Promise.resolve())));
-    const fontReady = () =>
-      document.fonts && document.fonts.load ? document.fonts.load('40px "Marck Script"', 'Слава').catch(() => {}) : Promise.resolve();
+    // рукописный шрифт загружен (см. скрипт в <head>)
+    const fontReady = () => Promise.resolve(window.fontLoaded);
+    // Шрифт так и не пришёл к началу показа — остаёмся на запасном до конца, чтобы подписи не «прыгнули» посреди
+    function fontFreeze() {
+      if (window.fontOk) return;
+      window.fontGaveUp = true;
+      const l = document.getElementById('fontLink');
+      if (l) l.media = 'print';
+      document.documentElement.classList.remove('wf');
+    }
     const preload = Promise.all([decodeAll(), fontReady()]);
 
     let anims = [];
@@ -810,9 +861,11 @@
       const frame = () => {
         if (id !== runId) return;
         const t = clock();
-        while (i < STORY.length && t >= STORY[i].t - leadOf(i)) {
-          cue(i, leadOf(i));
-          i++;
+        let j = i;
+        while (j < STORY.length && t >= STORY[j].t - leadOf(j)) j++;
+        if (j > i) {
+          cue(j - 1, leadOf(j - 1));
+          i = j;
         }
         if (i < STORY.length) requestAnimationFrame(frame);
       };
@@ -916,6 +969,24 @@
     card.addEventListener('contextmenu', (e) => e.preventDefault());
 
     /* ---------- Старт ---------- */
+    // Сколько миллисекунд страница была скрыта (свёрнута) — для часов без музыки
+    let hidMs = 0, hidAt = document.hidden ? performance.now() : 0;
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) hidAt = performance.now();
+      else if (hidAt) (hidMs += performance.now() - hidAt), (hidAt = 0);
+    });
+    const hiddenTotal = () => hidMs + (hidAt ? performance.now() - hidAt : 0);
+    const whenVisible = () =>
+      document.hidden
+        ? new Promise((r) => {
+            const h = () => {
+              if (document.hidden) return;
+              document.removeEventListener('visibilitychange', h);
+              r();
+            };
+            document.addEventListener('visibilitychange', h);
+          })
+        : Promise.resolve();
     async function begin() {
       resetArt();
       preShow('kitchen');
@@ -923,13 +994,17 @@
       // Если музыка или картинки ещё грузятся (медленный интернет) — подождём
       const slow = setTimeout(() => (waitNote.hidden = false), 700);
       await Promise.race([Promise.all([preload, decodeAll(), fontReady()]), wait(8000)]);
+      fontFreeze();
+      // свернули Telegram, пока открывался конверт, — ждём возвращения, иначе показ уйдёт вперёд в фоне
+      await whenVisible();
       const withMusic = await Music.start();
       clearTimeout(slow);
       waitNote.hidden = true;
       if (withMusic) clock = () => Music.time();
       else {
-        const p0 = performance.now();
-        clock = () => (performance.now() - p0) / 1000;
+        // без музыки: часы на паузе, пока страница скрыта
+        const p0 = performance.now(), h0 = hiddenTotal();
+        clock = () => (performance.now() - p0 - (hiddenTotal() - h0)) / 1000;
       }
       stage = 'story';
       runStory();
