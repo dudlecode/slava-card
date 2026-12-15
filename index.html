@@ -677,6 +677,8 @@
       curShot = s;
     }
 
+    // Смена кадра: длина перехода и насколько раньше склейки он начинается (середина перехода — на склейке)
+    const XFADE = 600, LEAD = 0.25;
     function showShot(name) {
       const s = SHOTS[name];
       const old = curShot;
@@ -687,10 +689,12 @@
       raise(s.el); // поверх предыдущего кадра
       s.el.style.display = 'block';
       if (old) {
-        track(s.el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 280, easing: 'ease-in-out' }));
+        const d = reduce ? 200 : XFADE;
+        track(s.el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: d, easing: 'cubic-bezier(.4,0,.2,1)' }));
+        track(old.el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: d, easing: 'cubic-bezier(.55,0,.75,.4)', fill: 'forwards' }));
         setTimeout(() => {
           if (old !== curShot) old.el.style.display = 'none';
-        }, 340);
+        }, d + 60);
       }
       curShot = s;
     }
@@ -781,17 +785,22 @@
     let stage = 'envelope'; // envelope → story → final → done
     let runId = 0;
 
-    function cue(i) {
+    const leadOf = (i) => (!reduce && i > 0 && STORY[i].img !== STORY[i - 1].img ? LEAD : 0);
+    const later = (fn, ms) => {
+      const id = runId;
+      setTimeout(() => id === runId && fn(), ms);
+    };
+    function cue(i, lead) {
       const c = STORY[i];
       const next = STORY[i + 1];
       const secs = next ? next.t - c.t : 10;
-      if (c.final) return enterFinal(c);
+      if (c.final) return enterFinal(c, lead);
       showShot(c.img);
-      if (c.fx) fx(c.fx);
+      if (c.fx) lead ? later(() => fx(c.fx), lead * 1000) : fx(c.fx);
       const text = cap(c.cap);
       if (text) {
         const el = SHOTS[c.img].cap;
-        swapCap(el, () => setCap(el, text, c.at, secs));
+        swapCap(el, () => setCap(el, text, c.at, secs, lead));
       }
     }
 
@@ -801,18 +810,21 @@
       const frame = () => {
         if (id !== runId) return;
         const t = clock();
-        while (i < STORY.length && t >= STORY[i].t) cue(i++);
+        while (i < STORY.length && t >= STORY[i].t - leadOf(i)) {
+          cue(i, leadOf(i));
+          i++;
+        }
         if (i < STORY.length) requestAnimationFrame(frame);
       };
       requestAnimationFrame(frame);
     }
 
     /* ---------- Финал: луна сама наливается светом ---------- */
-    function enterFinal(c) {
+    function enterFinal(c, lead = 0) {
       showShot(c.img);
       stage = 'final';
       const id = runId;
-      const rise = { duration: reduce ? 600 : 2600, delay: reduce ? 300 : 900, easing: 'cubic-bezier(.45,.05,.35,1)', fill: 'both' };
+      const rise = { duration: reduce ? 600 : 1900, delay: reduce ? 300 : lead * 1000 + 450, easing: 'cubic-bezier(.45,.05,.35,1)', fill: 'both' };
       track(moonRise.animate([{ transform: 'translateY(100%)' }, { transform: 'translateY(0%)' }], rise));
       track(moonFill.animate([{ transform: 'translateY(-100%)' }, { transform: 'translateY(0%)' }], rise));
       track(moonGlow.animate([{ opacity: 0 }, { opacity: 0.9 }], rise));
@@ -835,9 +847,9 @@
       setTimeout(() => {
         if (id !== runId) return;
         setCap(greet, TEXT.final, AT.greet, 2.2, 0.1);
-        if (TEXT.sign) setCap(signa, TEXT.sign, AT.sign, 0.6, 1.55);
+        if (TEXT.sign) setCap(signa, TEXT.sign, AT.sign, 0.6, 1.3);
       }, 150);
-      await wait(3800);
+      await wait(3200);
       if (stage === 'done' && id === runId) {
         againBtn.hidden = false;
         againBtn.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 600, fill: 'both' });
