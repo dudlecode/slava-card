@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#151a33">
+  <meta name="robots" content="noindex, nofollow">
+
+  <!-- Эти строки видны в превью ссылки (Telegram и т.п.) -->
+  <title>Славе 💌</title>
+  <meta name="description" content="Открой со звуком 🔊">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Славе 💌">
+  <meta property="og:description" content="Открой со звуком 🔊">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E💌%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Marck+Script&display=swap" rel="stylesheet">
+
+  <!-- Если на странице что-то сломается, внизу появится текст ошибки (чтобы прислать скрин) -->
+  <script>
+    window.addEventListener('error', function (e) {
+      if (!e.message || e.message === 'Script error.') return;
+      var show = function () {
+        var el = document.getElementById('page-error') || document.createElement('div');
+        el.id = 'page-error';
+        el.style.cssText = 'position:fixed;left:10px;right:10px;bottom:10px;z-index:9999;padding:8px 12px;border-radius:10px;background:rgba(0,0,0,.75);color:#ffb4c0;font:12px/1.4 system-ui,sans-serif;word-break:break-word;pointer-events:none';
+        el.textContent = 'Ошибка: ' + e.message + (e.lineno ? ' (строка ' + e.lineno + ')' : '');
+        document.body.appendChild(el);
+      };
+      if (document.body) show(); else document.addEventListener('DOMContentLoaded', show);
+    });
+  </script>
+
+  <style>
+    :root {
+      --night: #151a33;
+      --paper: #fdfcf8;
+      --ink: #272a3a;
+      --red: #de3a40;
+      --kraft: #c9a47b;
+      --hand: 'Marck Script', 'Segoe Script', cursive;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; }
+    body {
+      min-height: 100vh;
+      min-height: 100svh;
+      overflow: hidden;
+      overscroll-behavior: none;
+      background:
+        radial-gradient(60% 45% at 50% 55%, rgba(255, 196, 160, 0.10), transparent 70%),
+        radial-gradient(130% 85% at 50% 0%, #2b3263 0%, #1b2146 46%, #10142a 100%);
+      background-color: var(--night);
+      color: var(--paper);
+      font-family: var(--hand);
+      -webkit-tap-highlight-color: transparent;
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    /* ---------- Звёзды ---------- */
+    .sky { position: fixed; inset: 0; pointer-events: none; }
+    .sky i {
+      position: absolute;
+      width: 2px; height: 2px;
+      border-radius: 50%;
+      background: #fff;
+      opacity: 0.35;
+      animation: twinkle 3.6s ease-in-out infinite;
+    }
+    @keyframes twinkle { 50% { opacity: 0.9; transform: scale(1.4); } }
+
+    .stage {
+      position: relative;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: max(14px, env(safe-area-inset-top)) 12px max(14px, env(safe-area-inset-bottom));
+    }
+    .stage > * { grid-area: 1 / 1; }
+
+    /* ---------- Конверт ---------- */
+    .env-wrap { display: flex; flex-direction: column; align-items: center; gap: 30px; }
+    .envelope {
+      position: relative;
+      width: min(84vw, 360px);
+      aspect-ratio: 3 / 2;
+      filter: drop-shadow(0 26px 30px rgba(0, 0, 0, 0.45));
+      animation: float 5s ease-in-out infinite;
+    }
+    @keyframes float { 50% { transform: translateY(-6px) rotate(-0.6deg); } }
+    .env-back, .env-pocket, .env-flap { position: absolute; left: 0; top: 0; width: 100%; display: block; }
+    .env-back { height: 100%; z-index: 0; }
+    .env-letter {
+      position: absolute;
+      left: 6%; right: 6%; top: 5%; height: 88%;
+      z-index: 2;
+      border-radius: 3px;
+      background: var(--paper);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+      display: grid;
+      justify-items: center;
+      align-content: start;
+      padding-top: 9%;
+    }
+    .env-letter svg { width: 18%; }
+    .env-pocket { height: 100%; z-index: 3; }
+    .env-flap { height: 59%; z-index: 4; transform-origin: 50% 0; }
+    .env-to {
+      position: absolute;
+      left: 9%; bottom: 8%;
+      z-index: 4;
+      margin: 0;
+      font: 400 clamp(28px, 8.6vw, 38px) / 1 var(--hand);
+      color: #3b2a1e;
+      transform: rotate(-5deg);
+    }
+    .env-to svg { width: 0.55em; vertical-align: 0.05em; margin-left: 0.1em; }
+    .seal {
+      position: absolute;
+      left: 50%; top: 56%;
+      width: 23%;
+      aspect-ratio: 1;
+      z-index: 5;
+      padding: 0;
+      border: 0;
+      background: none;
+      cursor: pointer;
+      transform: translate(-50%, -50%);
+      filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.35));
+      animation: beat 2.2s ease-in-out infinite;
+    }
+    .seal svg { display: block; width: 100%; height: 100%; }
+    .seal:focus-visible { outline: 2px dashed rgba(255, 255, 255, 0.7); outline-offset: 6px; border-radius: 50%; }
+    @keyframes beat {
+      0%, 60%, 100% { transform: translate(-50%, -50%) scale(1); }
+      10% { transform: translate(-50%, -50%) scale(1.09); }
+      22% { transform: translate(-50%, -50%) scale(1.02); }
+      32% { transform: translate(-50%, -50%) scale(1.07); }
+    }
+    .hint {
+      margin: 0;
+      font-size: clamp(22px, 6.4vw, 27px);
+      color: rgba(253, 252, 248, 0.72);
+      opacity: 0;
+      animation: hintIn 1s 1s ease forwards;
+    }
+    @keyframes hintIn { to { opacity: 1; } }
+
+    /* ---------- Открытка ---------- */
+    .card {
+      position: relative;
+      width: min(92vw, 420px);
+      touch-action: none;
+      transform-origin: 50% 100%;
+    }
+    .card[hidden] { display: none; }
+    .paper {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      padding: 12px 14px 18px;
+      border-radius: 6px;
+      color: var(--ink);
+      background-color: var(--paper);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .17 0 0 0 0 .14 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      box-shadow: 0 34px 60px -18px rgba(0, 0, 0, 0.65), 0 2px 6px rgba(0, 0, 0, 0.25);
+      transform: rotate(-0.6deg);
+    }
+    .card-top { display: flex; justify-content: flex-end; height: 52px; margin-bottom: 4px; }
+    .stamp { width: 44px; height: 52px; transform: rotate(5deg); overflow: visible; }
+
+    /* Фотография на скотче. Все движения внутри — transform и opacity: их рисует видеокарта, без рывков */
+    .print {
+      position: relative;
+      width: min(100%, calc((min(88vh, 720px) - 100px) * 0.8713));
+      width: min(100%, calc((min(88svh, 720px) - 100px) * 0.8713));
+      aspect-ratio: 941 / 1080;
+      margin: 0 auto;
+      background: #fff;
+      box-shadow: 0 0 0 1px rgba(39, 42, 58, 0.07), 0 10px 18px -10px rgba(58, 42, 24, 0.45), 0 2px 4px rgba(58, 42, 24, 0.08);
+      transform: rotate(-1.1deg);
+      container-type: inline-size;
+    }
+    .shots { position: absolute; inset: 0; overflow: hidden; }
+    .shot { position: absolute; inset: 0; display: none; background: #fff; }
+    .cam { position: absolute; inset: 0; transform-origin: 0 0; }
+    .shot[data-img='kitchen'] .cam { will-change: transform; } /* заранее отдельный слой — наезд без подтормаживания */
+    .cam img { position: absolute; display: block; pointer-events: none; -webkit-user-drag: none; }
+    .cam > img:first-child { inset: 0; width: 100%; height: 100%; }
+    .tear { left: 58.236%; top: 47.778%; width: 7.439%; height: 12.407%; opacity: 0; }
+    .phone { transform-origin: 46.23% 67.59%; }
+    .moon { position: absolute; left: 51.647%; top: 16.481%; width: 11.052%; height: 11.852%; overflow: hidden; }
+    .moon > div { position: absolute; inset: 0; transform: translateY(100%); }
+    .moon img { left: 0; top: 0; width: 100%; height: 100%; transform: translateY(-100%); }
+    .glow {
+      position: absolute;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: radial-gradient(closest-side, #ffe45c, rgba(255, 240, 160, 0.65) 45%, rgba(255, 246, 200, 0));
+      mix-blend-mode: multiply;
+      opacity: 0;
+    }
+    #moonGlow { left: 39.32%; top: 6.67%; width: 36.13%; }
+    .stars { position: absolute; inset: 0; opacity: 0; mix-blend-mode: multiply; }
+    .stars .glow { width: 8.5%; opacity: 1; mix-blend-mode: normal; animation: glint 2.4s ease-in-out infinite; }
+    @keyframes glint { 50% { opacity: 0.3; } }
+
+    /* Подписи прямо на рисунке, слово за словом */
+    .cap {
+      position: absolute;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      font: 400 24px / 1.12 var(--hand);
+      font-size: 7.65cqw;
+      color: var(--ink);
+      pointer-events: none;
+    }
+    .cap .ln { text-wrap: balance; }
+    .cap .wd { display: inline-block; }
+    .cap.greet { font-size: 10.6cqw; line-height: 1.1; color: var(--red); }
+    .cap.signa { font-size: 8.2cqw; }
+    .wait-note {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      margin: 0;
+      font: 400 22px var(--hand);
+      font-size: 7cqw;
+      color: rgba(39, 42, 58, 0.5);
+    }
+    .wait-note[hidden] { display: none; }
+
+    .tape {
+      position: absolute;
+      top: -1.2%;
+      width: 16.6%;
+      height: 3.9%;
+      background: rgba(222, 205, 160, 0.82);
+      clip-path: polygon(0 0, 100% 0, 97% 17%, 100% 33%, 97% 50%, 100% 67%, 97% 83%, 100% 100%, 0 100%, 3% 83%, 0 67%, 3% 50%, 0 33%, 3% 17%);
+    }
+    .tape.l { left: -6.3%; transform: rotate(-38deg); }
+    .tape.r { right: -6.3%; transform: rotate(34deg); }
+
+    .again {
+      position: absolute;
+      left: 50%;
+      top: calc(100% + 14px);
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 12px;
+      border: 0;
+      background: none;
+      font: 400 22px / 1 var(--hand);
+      color: rgba(253, 252, 248, 0.8);
+      cursor: pointer;
+      transform: translateX(-50%);
+    }
+    .again svg { width: 18px; height: 18px; }
+    .again[hidden] { display: none; }
+
+    .taps { position: absolute; inset: 0; pointer-events: none; overflow: visible; }
+    .pop { position: absolute; width: 26px; height: 26px; margin: -13px 0 0 -13px; }
+    .pop svg { display: block; width: 100%; height: 100%; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .envelope, .seal, .sky i, .stars .glow { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="sky" id="sky" aria-hidden="true"></div>
+
+  <main class="stage">
+    <!-- Конверт -->
+    <div class="env-wrap" id="envWrap">
+      <div class="envelope" id="envelope">
+        <svg class="env-back" viewBox="0 0 300 200" preserveAspectRatio="none" aria-hidden="true">
+          <rect width="300" height="200" rx="7" fill="#a98159"/>
+        </svg>
+        <div class="env-letter" id="envLetter" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 20.5C5.6 16 2.6 12.2 3.3 8.4 4 5 8 3.6 10.6 6c.6.6 1.1 1.3 1.4 2 .3-.7.8-1.4 1.4-2C16 3.6 20 5 20.7 8.4c.7 3.8-2.3 7.6-8.7 12.1Z" fill="none" stroke="#de3a40" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <svg class="env-pocket" viewBox="0 0 300 200" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 7Q0 0 7 0L152 110 7 200Q0 200 0 193Z" fill="#c7a179"/>
+          <path d="M300 7Q300 0 293 0L148 110 293 200Q300 200 300 193Z" fill="#bf9a71"/>
+          <path d="M0 193 150 98 300 193Q300 200 293 200H7Q0 200 0 193Z" fill="#cfab83"/>
+        </svg>
+        <p class="env-to" aria-hidden="true">Славе<svg viewBox="0 0 24 24"><path d="M12 20.5C5.6 16 2.6 12.2 3.3 8.4 4 5 8 3.6 10.6 6c.6.6 1.1 1.3 1.4 2 .3-.7.8-1.4 1.4-2C16 3.6 20 5 20.7 8.4c.7 3.8-2.3 7.6-8.7 12.1Z" fill="#de3a40"/></svg></p>
+        <svg class="env-flap" id="envFlap" viewBox="0 0 300 118" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 6Q0 0 7 0H293Q300 0 300 6L160 111Q150 118 140 111Z" fill="#d5b289"/>
+        </svg>
+        <button class="seal" id="seal" type="button" aria-label="Открыть письмо">
+          <svg viewBox="0 0 100 100" aria-hidden="true">
+            <defs>
+              <radialGradient id="wax" cx="36%" cy="30%" r="78%">
+                <stop offset="0" stop-color="#e8545a"/>
+                <stop offset=".5" stop-color="#bb2830"/>
+                <stop offset="1" stop-color="#7a131a"/>
+              </radialGradient>
+            </defs>
+            <path d="M50 4C61 3 70 9 79 14 89 20 96 30 95 42 97 52 98 63 91 72 85 82 76 90 64 93 55 97 44 97 35 93 24 90 14 84 9 73 3 63 2 52 5 41 7 29 14 19 24 12 32 7 40 4 50 4Z" fill="url(#wax)"/>
+            <circle cx="50" cy="50" r="30" fill="none" stroke="rgba(0,0,0,.24)" stroke-width="3"/>
+            <circle cx="49" cy="49" r="30" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="1.2"/>
+            <path d="M50 66C38 58 32 50 34 43 36 37 43 35 47 39 48.5 40.5 49.5 42 50 43.5 50.5 42 51.5 40.5 53 39 57 35 64 37 66 43 68 50 62 58 50 66Z" fill="#a11d25" stroke="rgba(0,0,0,.28)" stroke-width="1.3"/>
+            <path d="M27 30C31 24 37 20 44 19" fill="none" stroke="rgba(255,255,255,.38)" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+      <p class="hint" id="envHint">нажми на печать</p>
+    </div>
+
+    <!-- Открытка -->
+    <section class="card" id="card" hidden>
+      <div class="paper">
+        <div class="card-top">
+          <svg class="stamp" viewBox="0 0 50 58" aria-hidden="true">
+            <rect x="2" y="2" width="46" height="54" fill="#222951"/>
+            <rect x="2" y="2" width="46" height="54" fill="none" stroke="#fdfcf8" stroke-width="5" stroke-dasharray="0 6.2" stroke-linecap="round"/>
+            <rect x="7" y="7" width="36" height="44" fill="none" stroke="#f2d64b" stroke-width="1"/>
+            <path d="M34 16.5A12.5 12.5 0 1 0 34 39.5A11.5 11.5 0 0 1 34 16.5Z" fill="#f5dc55" stroke="#141832" stroke-width=".9" stroke-linejoin="round"/>
+            <path d="M14 13v4M12 15h4M37.5 41v3M36 42.5h3M36.5 22v3M35 23.5h3" stroke="#fdfcf8" stroke-width=".9" stroke-linecap="round"/>
+            <g fill="none" stroke="rgba(39,42,58,.32)" stroke-width="1.1">
+              <path d="M-10 14c6-4 10 4 16 0s10 4 16 0 10 4 16 0 10 4 16 0"/>
+              <path d="M-10 19c6-4 10 4 16 0s10 4 16 0 10 4 16 0 10 4 16 0"/>
+              <path d="M-10 24c6-4 10 4 16 0s10 4 16 0 10 4 16 0 10 4 16 0"/>
+            </g>
+          </svg>
+        </div>
+
+        <div class="print" id="print">
+          <div class="shots" id="shots">
+              <div class="shot" data-img="kitchen">
+                <div class="cam"><img src="img/kitchen.png" alt=""></div>
+                <p class="cap"></p>
+              </div>
+              <div class="shot" data-img="head">
+                <div class="cam"><img src="img/head.png" alt=""><img class="tear" id="tear" src="img/tear.png" alt=""></div>
+                <p class="cap"></p>
+              </div>
+              <div class="shot" data-img="balloon">
+                <div class="cam"><img src="img/balloon.png" alt=""></div>
+                <p class="cap"></p>
+              </div>
+              <div class="shot" data-img="yard">
+                <div class="cam"><img src="img/yard.png" alt=""></div>
+                <p class="cap"></p>
+              </div>
+              <div class="shot" data-img="kiss">
+                <div class="cam"><img src="img/kiss.png" alt=""></div>
+                <p class="cap"></p>
+              </div>
+              <div class="shot" data-img="sea">
+                <div class="cam"><img src="img/sea.png" alt=""></div>
+                <p class="cap"></p>
+              </div>
+              <div class="shot" data-img="phone">
+                <div class="cam"><img src="img/phone.png" alt="" class="phone" id="phone"></div>
+                <p class="cap"></p>
+              </div>
+              <div class="shot" data-img="lying">
+                <div class="cam"><img src="img/lying.png" alt=""></div>
+                <p class="cap"></p>
+              </div>
+              <div class="shot" data-img="earth">
+                <div class="cam"><img src="img/earth.png" alt=""></div>
+                <p class="cap"></p>
+              </div>
+              <div class="shot" data-img="night">
+                <div class="cam">
+                  <img src="img/night.png" alt="">
+                  <i class="glow" id="moonGlow"></i>
+                  <div class="stars" id="starGlow">
+                    <i class="glow" style="left:44.63%;top:8.52%;animation-delay:-0.78s"></i>
+                    <i class="glow" style="left:67.48%;top:10.83%;animation-delay:-0.36s"></i>
+                    <i class="glow" style="left:22.21%;top:11.02%;animation-delay:-1.56s"></i>
+                    <i class="glow" style="left:15.20%;top:26.67%;animation-delay:-0.17s"></i>
+                    <i class="glow" style="left:71.52%;top:28.98%;animation-delay:-1.29s"></i>
+                    <i class="glow" style="left:34.86%;top:29.81%;animation-delay:-0.88s"></i>
+                    <i class="glow" style="left:55.79%;top:32.96%;animation-delay:-0.14s"></i>
+                    <i class="glow" style="left:78.32%;top:35.00%;animation-delay:-1.22s"></i>
+                    <i class="glow" style="left:11.37%;top:38.33%;animation-delay:-0.09s"></i>
+                    <i class="glow" style="left:33.48%;top:43.61%;animation-delay:-1.04s"></i>
+                    <i class="glow" style="left:75.66%;top:45.28%;animation-delay:-0.17s"></i>
+                    <i class="glow" style="left:19.87%;top:47.31%;animation-delay:-0.22s"></i>
+                    <i class="glow" style="left:63.02%;top:48.61%;animation-delay:-1.02s"></i>
+                    <i class="glow" style="left:29.33%;top:55.65%;animation-delay:-1.98s"></i>
+                    <i class="glow" style="left:70.14%;top:57.22%;animation-delay:-0.30s"></i>
+                  </div>
+                  <div class="moon" id="moonWin"><div id="moonRise"><img id="moonFill" src="img/moon.png" alt=""></div></div>
+                </div>
+                <p class="cap greet" id="greet"></p>
+                <p class="cap signa" id="signa"></p>
+              </div>
+          </div>
+          <p class="wait-note" id="waitNote" hidden>секунду…</p>
+          <i class="tape l"></i><i class="tape r"></i>
+        </div>
+      </div>
+
+      <button class="again" id="again" type="button" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>ещё раз</span>
+      </button>
+      <div class="taps" id="taps" aria-hidden="true"></div>
+    </section>
+  </main>
+
+  <script src="text.js?v=3"></script>
+  <script>
+  (() => {
+    'use strict';
+
+    /* ---------- Тексты: берутся из text.js ---------- */
+    const T = window.CARD_TEXT || {};
+    const CAPS = Array.isArray(T.captions) ? T.captions.slice() : [];
+    const TEXT = {
+      final: T.final || 'С днём рождения',
+      sign: T.sign == null ? 'Алекс' : T.sign,
+    };
+    const cap = (i) => String(CAPS[i] == null ? '' : CAPS[i]).trim();
+    // Где подпись на рисунке: [x, y, ширина, высота, выравнивание] в точках рисунка 941×1080 — в свободном месте кадра
+    const AT = {
+      kitchen: [470, 60, 440, 250, 'left'],
+      push: [80, 880, 780, 150, 'center'],
+      head: [30, 300, 270, 440, 'left'],
+      cloudBelow: [90, 855, 760, 195, 'center'],
+      yard: [60, 8, 820, 145, 'center'],
+      kiss: [90, 885, 760, 170, 'center'],
+      sea: [90, 865, 760, 190, 'center'],
+      phone: [130, 30, 740, 215, 'center'],
+      lying: [110, 120, 720, 200, 'center'],
+      earth: [90, 40, 760, 260, 'center'],
+      greet: [50, 760, 840, 170, 'center'],
+      sign: [500, 925, 400, 125, 'right'],
+    };
+    // Кадры, как в видео. t — секунда музыки; cap — номер подписи из text.js; fx — движение в кадре
+    const STORY = [
+      { t: 0.0, img: 'kitchen', cap: 0, at: AT.kitchen },
+      { t: 1.83, img: 'kitchen', cap: 1, at: AT.push, fx: 'push' },
+      { t: 2.67, img: 'head', cap: 2, at: AT.head },
+      { t: 3.87, img: 'balloon', cap: 3, at: AT.cloudBelow },
+      { t: 5.13, img: 'yard', cap: 4, at: AT.yard },
+      { t: 7.8, img: 'head', cap: 5, at: AT.head },
+      { t: 8.93, img: 'kiss', cap: 6, at: AT.kiss },
+      { t: 10.23, img: 'sea', cap: 7, at: AT.sea },
+      { t: 11.33, img: 'phone', cap: 8, at: AT.phone, fx: 'shake' },
+      { t: 12.87, img: 'lying', cap: 9, at: AT.lying },
+      { t: 14.23, img: 'balloon', cap: 10, at: AT.cloudBelow },
+      { t: 16.0, img: 'earth', cap: 11, at: AT.earth },
+      { t: 18.23, img: 'head', cap: 12, at: AT.head, fx: 'tear' },
+      { t: 20.43, img: 'night', final: true },
+    ];
+
+    const $ = (s) => document.querySelector(s);
+    const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const buzz = (p) => {
+      try {
+        if (navigator.vibrate) navigator.vibrate(p);
+      } catch (e) {}
+    };
+    const HEART_D = 'M12 20.5C5.6 16 2.6 12.2 3.3 8.4 4 5 8 3.6 10.6 6c.6.6 1.1 1.3 1.4 2 .3-.7.8-1.4 1.4-2C16 3.6 20 5 20.7 8.4c.7 3.8-2.3 7.6-8.7 12.1Z';
+
+    /* ---------- Музыка (Web Audio: точно в такт со сценками, без щелчков на повторе) ---------- */
+    const Music = (() => {
+      const SRC = 'audio/music.mp3';
+      const LOOP_START = 0.5;  // 0:41.6 оригинала — начало отрезка из видео
+      const LOOP_END = 21.535; // четыре строчки, дальше по кругу
+      const XF = 0.12;
+      const VOL = 0.9;
+      const AC = window.AudioContext || window.webkitAudioContext;
+      const FIN = new Float32Array(64).map((_, i) => Math.sin((i / 63) * (Math.PI / 2)));
+      const FOUT = FIN.slice().reverse();
+      const isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      let ctx = null, out = null, buf = null, load = null, t0 = 0, playing = false, live = [], unlocked = false, tag = null;
+
+      function init() {
+        if (ctx || !AC) return;
+        try {
+          ctx = new AC();
+        } catch (e) {
+          ctx = null;
+          return;
+        }
+        out = ctx.createGain();
+        out.gain.value = VOL;
+        out.connect(ctx.destination);
+        load = fetch(SRC)
+          .then((r) => {
+            if (!r.ok) throw new Error('HTTP ' + r.status);
+            return r.arrayBuffer();
+          })
+          .then((ab) => new Promise((res, rej) => ctx.decodeAudioData(ab, res, rej)))
+          .then((b) => (buf = b))
+          .catch((e) => {
+            console.warn('Музыка не загрузилась', e);
+            return null;
+          });
+        document.addEventListener('visibilitychange', () => {
+          if (!ctx || !unlocked) return;
+          if (document.hidden) ctx.suspend();
+          else ctx.resume();
+        });
+      }
+
+      // На iPhone играющий <audio> включает звук даже в беззвучном режиме
+      function iosSilent() {
+        if (!isIOS) return;
+        try {
+          if (!tag) {
+            const n = 4000, b = new ArrayBuffer(44 + n), v = new DataView(b);
+            const s = (o, t) => [...t].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0)));
+            s(0, 'RIFF'); v.setUint32(4, 36 + n, true); s(8, 'WAVE'); s(12, 'fmt ');
+            v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+            v.setUint32(24, 8000, true); v.setUint32(28, 8000, true); v.setUint16(32, 1, true); v.setUint16(34, 8, true);
+            s(36, 'data'); v.setUint32(40, n, true);
+            for (let i = 0; i < n; i++) v.setUint8(44 + i, 128);
+            tag = new Audio(URL.createObjectURL(new Blob([b], { type: 'audio/wav' })));
+            tag.loop = true;
+            tag.setAttribute('playsinline', '');
+          }
+          const p = tag.play();
+          if (p && p.catch) p.catch(() => {});
+        } catch (e) {}
+      }
+
+      function unlock() {
+        init();
+        if (!ctx) return;
+        try {
+          const p = ctx.resume();
+          if (p && p.catch) p.catch(() => {});
+          const s = ctx.createBufferSource();
+          s.buffer = ctx.createBuffer(1, 1, 22050);
+          s.connect(ctx.destination);
+          s.start(0);
+        } catch (e) {}
+        unlocked = true;
+        iosSilent();
+      }
+
+      function piece(when, offset, fadeIn) {
+        const s = ctx.createBufferSource();
+        s.buffer = buf;
+        const g = ctx.createGain();
+        s.connect(g);
+        g.connect(out);
+        if (fadeIn) g.gain.setValueCurveAtTime(FIN, when, XF);
+        else {
+          g.gain.setValueAtTime(0, when);
+          g.gain.linearRampToValueAtTime(1, when + 0.02);
+        }
+        const end = when + (LOOP_END - offset);
+        g.gain.setValueCurveAtTime(FOUT, end - XF / 2, XF);
+        s.start(when, offset);
+        s.stop(end + XF / 2 + 0.02);
+        live.push(s);
+        return { s, next: end - XF / 2 };
+      }
+
+      function chain(cur, nxt) {
+        cur.s.onended = () => {
+          live = live.filter((x) => x !== cur.s);
+          if (!playing) return;
+          const after = piece(nxt.next, LOOP_START - XF / 2, true);
+          chain(nxt, after);
+        };
+      }
+
+      // Запуск с начала отрезка. true — музыка пошла, false — без музыки
+      async function start() {
+        if (!ctx || !load) return false;
+        const b = await Promise.race([load, wait(8000).then(() => null)]);
+        if (!b) return false;
+        stop(0);
+        if (ctx.state !== 'running') {
+          try {
+            await ctx.resume();
+          } catch (e) {}
+        }
+        playing = true;
+        const now = ctx.currentTime + 0.08;
+        out.gain.cancelScheduledValues(now);
+        out.gain.setValueAtTime(VOL, now);
+        const a = piece(now, LOOP_START, false);
+        chain(a, piece(a.next, LOOP_START - XF / 2, true));
+        t0 = now;
+        return true;
+      }
+
+      function stop(fade) {
+        playing = false;
+        if (!ctx) return;
+        const t = ctx.currentTime;
+        const old = live;
+        live = [];
+        if (fade > 0) {
+          out.gain.cancelScheduledValues(t);
+          out.gain.setValueAtTime(out.gain.value, t);
+          out.gain.linearRampToValueAtTime(0.0001, t + fade);
+        }
+        old.forEach((s) => {
+          try {
+            s.onended = null;
+            s.stop(t + fade + 0.02);
+          } catch (e) {}
+        });
+      }
+
+      return {
+        init,
+        unlock,
+        start,
+        stop,
+        time: () => ctx.currentTime - t0,
+        debug: () => ({ state: ctx ? ctx.state : 'none', loaded: !!buf, playing, time: ctx ? +(ctx.currentTime - t0).toFixed(2) : 0 }),
+      };
+    })();
+
+    /* ---------- Рисунки ---------- */
+    const card = $('#card');
+    const print = $('#print');
+    const taps = $('#taps');
+    const againBtn = $('#again');
+    const waitNote = $('#waitNote');
+    const tear = $('#tear'), phone = $('#phone');
+    const moonWin = $('#moonWin'), moonRise = $('#moonRise'), moonFill = $('#moonFill'), moonGlow = $('#moonGlow'), starGlow = $('#starGlow');
+    const greet = $('#greet'), signa = $('#signa');
+    const SHOTS = {};
+    print.querySelectorAll('.shot').forEach((el) => (SHOTS[el.dataset.img] = { el, cam: el.querySelector('.cam'), cap: el.querySelector('.cap') }));
+
+    // Картинки расшифровываем и шрифт грузим заранее, пока конверт закрыт — чтобы кадры не подтормаживали при появлении
+    const decodeAll = () =>
+      Promise.all([...print.querySelectorAll('img')].map((im) => (im.decode ? im.decode().catch(() => {}) : Promise.resolve())));
+    const fontReady = () =>
+      document.fonts && document.fonts.load ? document.fonts.load('40px "Marck Script"', 'Слава').catch(() => {}) : Promise.resolve();
+    const preload = Promise.all([decodeAll(), fontReady()]);
+
+    let anims = [];
+    const track = (a) => (anims.push(a), a);
+    let curShot = null;
+    // Кадры не переставляем в странице (от этого картинка может мигнуть) — просто кладём новый поверх
+    let zTop = 1;
+    const raise = (el) => (el.style.zIndex = String(++zTop));
+
+    function clearCap(el) {
+      el._gen = (el._gen || 0) + 1;
+      el.getAnimations().forEach((a) => a.cancel());
+      el.textContent = '';
+    }
+
+    function resetArt() {
+      anims.forEach((a) => a.cancel());
+      anims = [];
+      Object.values(SHOTS).forEach((s) => {
+        s.el.getAnimations().forEach((a) => a.cancel());
+        s.cam.getAnimations().forEach((a) => a.cancel());
+        s.el.style.display = 'none';
+        clearCap(s.cap);
+      });
+      clearCap(greet);
+      clearCap(signa);
+      curShot = null;
+    }
+
+    // Первый кадр стоит заранее — открытка разворачивается уже с рисунком
+    function preShow(name) {
+      const s = SHOTS[name];
+      raise(s.el);
+      s.el.style.display = 'block';
+      curShot = s;
+    }
+
+    function showShot(name) {
+      const s = SHOTS[name];
+      const old = curShot;
+      if (s === old) return;
+      s.el.getAnimations().forEach((a) => a.cancel());
+      clearCap(s.cap);
+      if (s === SHOTS.head) tear.getAnimations().forEach((a) => a.cancel());
+      raise(s.el); // поверх предыдущего кадра
+      s.el.style.display = 'block';
+      if (old) {
+        track(s.el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 280, easing: 'ease-in-out' }));
+        setTimeout(() => {
+          if (old !== curShot) old.el.style.display = 'none';
+        }, 340);
+      }
+      curShot = s;
+    }
+
+    function fx(kind) {
+      if (kind === 'tear') {
+        // слеза появляется и медленно катится
+        track(tear.animate(
+          [
+            { opacity: 0, transform: 'translateY(-10%)' },
+            { opacity: 1, transform: 'translateY(0)', offset: 0.25 },
+            { opacity: 1, transform: reduce ? 'translateY(0)' : 'translateY(18%)' },
+          ],
+          { duration: 2800, delay: 600, easing: 'ease-in-out', fill: 'both' }
+        ));
+      }
+      if (reduce) return;
+      if (kind === 'push') {
+        // один плавный наезд на тарелку супа (тарелка — точка 405×600 рисунка, приезжает в центр)
+        const k = SHOTS.kitchen, s = 1.75;
+        const tx = ((470 - s * 405) / 941) * 100, ty = ((540 - s * 600) / 1080) * 100;
+        track(k.cam.animate([{ transform: 'translate(0%, 0%) scale(1)' }, { transform: `translate(${tx.toFixed(3)}%, ${ty.toFixed(3)}%) scale(${s})` }], {
+          duration: 700,
+          easing: 'cubic-bezier(.45,0,.2,1)',
+          fill: 'forwards',
+        }));
+        // подпись кухни тает, чтобы не налезть на крупного зайку
+        if (k.cap.textContent) track(k.cap.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 260, easing: 'ease-in', fill: 'forwards' }));
+      } else if (kind === 'shake') {
+        // телефон вибрирует — и настоящий телефон тоже
+        const burstK = (o) => [-1.8, 1.6, -1.4, 1.1, -0.6, 0].map((a, k) => ({ transform: `rotate(${a}deg)`, offset: o + (k + 1) * 0.05 }));
+        track(phone.animate(
+          [{ transform: 'rotate(0deg)', offset: 0 }, ...burstK(0), { transform: 'rotate(0deg)', offset: 0.5 }, ...burstK(0.5), { transform: 'rotate(0deg)', offset: 1 }],
+          { duration: 1300, delay: 220 }
+        ));
+        setTimeout(() => stage === 'story' && buzz([300, 350, 300]), 220);
+      }
+    }
+
+    /* ---------- Подписи «от руки»: слово за словом, под пение ---------- */
+    function setCap(el, text, at, secs, delay = 0) {
+      const [x, y, w, h, align] = at;
+      el.style.left = (x / 9.41).toFixed(3) + '%';
+      el.style.top = (y / 10.8).toFixed(3) + '%';
+      el.style.width = (w / 9.41).toFixed(3) + '%';
+      el.style.height = (h / 10.8).toFixed(3) + '%';
+      el.style.justifyContent = align === 'left' ? 'flex-start' : align === 'right' ? 'flex-end' : 'center';
+      el.style.textAlign = align;
+      el.getAnimations().forEach((a) => a.cancel());
+      el.textContent = '';
+      const ln = document.createElement('span');
+      ln.className = 'ln';
+      const ws = text.split(/\s+/).filter(Boolean);
+      ws.forEach((word, k) => {
+        const sp = document.createElement('span');
+        sp.className = 'wd';
+        sp.textContent = word;
+        ln.appendChild(sp);
+        if (k < ws.length - 1) ln.appendChild(document.createTextNode(' '));
+      });
+      el.appendChild(ln);
+      // слова появляются за ~половину кадра, как их поют
+      const spread = reduce ? 0 : Math.min(1700, Math.max(250, secs * 520));
+      const step = ws.length > 1 ? spread / (ws.length - 1) : 0;
+      ln.querySelectorAll('.wd').forEach((sp, k) =>
+        track(sp.animate([{ opacity: 0, transform: 'translateY(.22em)' }, { opacity: 1, transform: 'translateY(0)' }], {
+          duration: reduce ? 200 : 460,
+          delay: delay * 1000 + 80 + k * step,
+          easing: 'cubic-bezier(.2,.7,.3,1)',
+          fill: 'both',
+        }))
+      );
+    }
+    // Подпись на том же кадре меняется: старая тает, потом новая
+    function swapCap(el, fn) {
+      const g = (el._gen = (el._gen || 0) + 1);
+      const go = () => {
+        if (g !== el._gen) return;
+        el.getAnimations().forEach((a) => a.cancel());
+        fn();
+      };
+      if (!el.textContent) return go();
+      el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 160, easing: 'ease-in', fill: 'forwards' }).onfinish = go;
+    }
+
+    /* ---------- Сценарий ---------- */
+    let clock = () => 0;
+    let stage = 'envelope'; // envelope → story → final → done
+    let runId = 0;
+
+    function cue(i) {
+      const c = STORY[i];
+      const next = STORY[i + 1];
+      const secs = next ? next.t - c.t : 10;
+      if (c.final) return enterFinal(c);
+      showShot(c.img);
+      if (c.fx) fx(c.fx);
+      const text = cap(c.cap);
+      if (text) {
+        const el = SHOTS[c.img].cap;
+        swapCap(el, () => setCap(el, text, c.at, secs));
+      }
+    }
+
+    function runStory() {
+      const id = ++runId;
+      let i = 0;
+      const frame = () => {
+        if (id !== runId) return;
+        const t = clock();
+        while (i < STORY.length && t >= STORY[i].t) cue(i++);
+        if (i < STORY.length) requestAnimationFrame(frame);
+      };
+      requestAnimationFrame(frame);
+    }
+
+    /* ---------- Финал: луна сама наливается светом ---------- */
+    function enterFinal(c) {
+      showShot(c.img);
+      stage = 'final';
+      const id = runId;
+      const rise = { duration: reduce ? 600 : 2600, delay: reduce ? 300 : 900, easing: 'cubic-bezier(.45,.05,.35,1)', fill: 'both' };
+      track(moonRise.animate([{ transform: 'translateY(100%)' }, { transform: 'translateY(0%)' }], rise));
+      track(moonFill.animate([{ transform: 'translateY(-100%)' }, { transform: 'translateY(0%)' }], rise));
+      track(moonGlow.animate([{ opacity: 0 }, { opacity: 0.9 }], rise));
+      setTimeout(() => id === runId && stage === 'final' && complete(), rise.delay + rise.duration);
+    }
+
+    async function complete() {
+      stage = 'done';
+      buzz([30, 60, 90]);
+      if (!reduce) {
+        track(moonGlow.animate(
+          [{ transform: 'scale(1)', opacity: 0.9 }, { transform: 'scale(1.3)', opacity: 1, offset: 0.3 }, { transform: 'scale(1.12)', opacity: 1 }],
+          { duration: 1400, easing: 'ease-out', fill: 'forwards' }
+        ));
+      }
+      track(starGlow.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 1600, delay: 150, easing: 'ease-out', fill: 'forwards' }));
+      // работу раскладываем по разным кадрам, чтобы ни один не тормозил
+      const id = runId;
+      requestAnimationFrame(sparkle);
+      setTimeout(() => {
+        if (id !== runId) return;
+        setCap(greet, TEXT.final, AT.greet, 2.2, 0.1);
+        if (TEXT.sign) setCap(signa, TEXT.sign, AT.sign, 0.6, 1.55);
+      }, 150);
+      await wait(3800);
+      if (stage === 'done' && id === runId) {
+        againBtn.hidden = false;
+        againBtn.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 600, fill: 'both' });
+      }
+    }
+
+    /* ---------- Сердечки от касаний и звёздочки от луны ---------- */
+    const SPARK_D = 'M12 1.5C12.9 8.4 15.6 11.1 22.5 12 15.6 12.9 12.9 15.6 12 22.5 11.1 15.6 8.4 12.9 1.5 12 8.4 11.1 11.1 8.4 12 1.5Z';
+    function popEl(x, y, size, inner) {
+      const el = document.createElement('div');
+      el.className = 'pop';
+      el.style.left = x + 'px';
+      el.style.top = y + 'px';
+      el.style.width = el.style.height = size + 'px';
+      el.style.margin = `${-size / 2}px 0 0 ${-size / 2}px`;
+      el.innerHTML = `<svg viewBox="0 0 24 24">${inner}</svg>`;
+      taps.appendChild(el);
+      return el;
+    }
+    function tapHeart(e) {
+      const r = card.getBoundingClientRect();
+      const filled = Math.random() < 0.45;
+      const el = popEl(e.clientX - r.left, e.clientY - r.top, 26 + Math.random() * 10,
+        `<path d="${HEART_D}" ${filled ? 'fill="#de3a40"' : 'fill="none" stroke="#de3a40" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"'}/>`);
+      const rot = (Math.random() * 2 - 1) * 18;
+      el.animate(
+        [
+          { transform: `scale(.3) rotate(${rot}deg)`, opacity: 0 },
+          { transform: `translateY(-10px) scale(1.1) rotate(${rot}deg)`, opacity: 1, offset: 0.18 },
+          { transform: `translateY(-70px) scale(.9) rotate(${-rot}deg)`, opacity: 0 },
+        ],
+        { duration: 1300, easing: 'cubic-bezier(.2,.7,.3,1)' }
+      ).onfinish = () => el.remove();
+      buzz(8);
+    }
+    function sparkle() {
+      const m = moonWin.getBoundingClientRect();
+      const cr = card.getBoundingClientRect();
+      const cx = m.left - cr.left + m.width / 2;
+      const cy = m.top - cr.top + m.height / 2;
+      const n = reduce ? 6 : 16;
+      for (let i = 0; i < n; i++) {
+        const a = (i / n) * Math.PI * 2 + Math.random() * 0.4;
+        const dist = (reduce ? 40 : 80) + Math.random() * 90;
+        const gold = Math.random() < 0.7;
+        const el = popEl(cx, cy, 12 + Math.random() * 14,
+          `<path d="${SPARK_D}" fill="${gold ? '#f5d84a' : '#fdfcf8'}" stroke="#272a3a" stroke-width="1.2" stroke-linejoin="round"/>`);
+        const rot = (Math.random() * 2 - 1) * 60;
+        el.animate(
+          [
+            { transform: 'translate(0,0) scale(.2)', opacity: 0 },
+            { transform: `translate(${Math.cos(a) * dist * 0.6}px, ${Math.sin(a) * dist * 0.6}px) scale(1) rotate(${rot / 2}deg)`, opacity: 1, offset: 0.35 },
+            { transform: `translate(${Math.cos(a) * dist}px, ${Math.sin(a) * dist + 30}px) scale(.7) rotate(${rot}deg)`, opacity: 0 },
+          ],
+          { duration: 1500 + Math.random() * 700, easing: 'cubic-bezier(.15,.7,.3,1)' }
+        ).onfinish = () => el.remove();
+      }
+    }
+
+    card.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('.again')) return;
+      if (stage === 'story' || stage === 'final' || stage === 'done') tapHeart(e);
+    });
+    card.addEventListener('contextmenu', (e) => e.preventDefault());
+
+    /* ---------- Старт ---------- */
+    async function begin() {
+      resetArt();
+      preShow('kitchen');
+      againBtn.hidden = true;
+      // Если музыка или картинки ещё грузятся (медленный интернет) — подождём
+      const slow = setTimeout(() => (waitNote.hidden = false), 700);
+      await Promise.race([Promise.all([preload, decodeAll(), fontReady()]), wait(8000)]);
+      const withMusic = await Music.start();
+      clearTimeout(slow);
+      waitNote.hidden = true;
+      if (withMusic) clock = () => Music.time();
+      else {
+        const p0 = performance.now();
+        clock = () => (performance.now() - p0) / 1000;
+      }
+      stage = 'story';
+      runStory();
+    }
+
+    againBtn.addEventListener('click', async () => {
+      if (stage !== 'done') return;
+      stage = 'restart';
+      runId++;
+      againBtn.hidden = true;
+      Music.stop(0.6);
+      // первый кадр мягко проявляется поверх последнего
+      const k = SHOTS.kitchen;
+      k.el.getAnimations().forEach((a) => a.cancel());
+      k.cam.getAnimations().forEach((a) => a.cancel());
+      clearCap(k.cap);
+      raise(k.el);
+      k.el.style.display = 'block';
+      await k.el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 600, easing: 'ease-in-out' }).finished.catch(() => {});
+      begin();
+    });
+
+    async function openEnvelope() {
+      if (stage !== 'envelope') return;
+      stage = 'opening';
+      Music.unlock();
+      buzz(18);
+      const seal = $('#seal'), flap = $('#envFlap'), letter = $('#envLetter'), env = $('#envelope'), hint = $('#envHint');
+      env.style.animation = 'none';
+      seal.style.animation = 'none';
+      hint.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, fill: 'forwards' });
+      seal.animate(
+        [{ transform: 'translate(-50%,-50%) scale(1)', opacity: 1 }, { transform: 'translate(-50%,-62%) scale(1.3) rotate(-14deg)', opacity: 0 }],
+        { duration: 420, easing: 'cubic-bezier(.3,.7,.4,1)', fill: 'forwards' }
+      );
+      await wait(200);
+      flap.animate([{ transform: 'perspective(800px) rotateX(0deg)' }, { transform: 'perspective(800px) rotateX(180deg)' }], {
+        duration: 640,
+        easing: 'cubic-bezier(.45,.05,.3,1)',
+        fill: 'forwards',
+      });
+      setTimeout(() => (flap.style.zIndex = 1), 320);
+      await wait(600);
+      letter.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(-58%)' }], {
+        duration: 760,
+        easing: 'cubic-bezier(.3,.6,.25,1)',
+        fill: 'forwards',
+      });
+      await wait(700);
+      $('#envWrap').animate([{ transform: 'none', opacity: 1 }, { transform: 'translateY(30%) scale(.9)', opacity: 0 }], {
+        duration: 650,
+        easing: 'cubic-bezier(.5,0,.75,0)',
+        fill: 'forwards',
+      });
+      resetArt();
+      preShow('kitchen');
+      card.hidden = false;
+      card.animate(
+        [
+          { opacity: 0, transform: 'perspective(1100px) translateY(50px) rotateX(-68deg) scale(.82)' },
+          { opacity: 1, transform: 'perspective(1100px) translateY(0) rotateX(0deg) scale(1)' },
+        ],
+        { duration: reduce ? 400 : 1000, delay: 180, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' }
+      );
+      await wait(1200);
+      $('#envWrap').hidden = true;
+      begin();
+    }
+    $('#seal').addEventListener('click', openEnvelope);
+
+    /* ---------- Звёзды на фоне ---------- */
+    const sky = $('#sky');
+    for (let i = 0; i < 46; i++) {
+      const s = document.createElement('i');
+      s.style.left = Math.random() * 100 + '%';
+      s.style.top = Math.random() * 100 + '%';
+      s.style.opacity = (0.15 + Math.random() * 0.4).toFixed(2);
+      s.style.animationDelay = (-Math.random() * 3.6).toFixed(2) + 's';
+      if (Math.random() < 0.2) s.style.width = s.style.height = '3px';
+      sky.appendChild(s);
+    }
+    Music.init();
+    resetArt();
+    window.__card = { Music, get stage() { return stage; }, clock: () => clock(), caps: CAPS };
+  })();
+  </script>
+</body>
+</html>
